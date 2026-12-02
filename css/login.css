@@ -1,0 +1,120 @@
+/* =========================================
+   로그인 · 회원가입 페이지
+   색과 글꼴은 css/style.css 의 :root 값을 그대로 씁니다.
+   ========================================= */
+
+.login-page {
+  background: var(--off-white);
+}
+
+.login-main {
+  padding: 72px 16px 96px;
+}
+
+.login-box {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--wood);
+  border-radius: 4px;
+}
+
+.login-section {
+  padding: 36px 32px;
+}
+
+/* 로그인과 회원가입 사이 얇은 선 */
+.login-section + .login-section {
+  border-top: 1px solid var(--wood);
+}
+
+.login-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.login-section label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.login-hint {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.login-section input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--wood-deep);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px 이상이어야 휴대폰에서 화면이 확대되지 않아요 */
+}
+
+.login-section input:focus {
+  outline: 2px solid var(--olive);
+  outline-offset: -1px;
+  border-color: var(--olive);
+}
+
+.login-section button {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--olive);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-section button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 결과 메시지 */
+.login-message {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--off-white);
+  border-left: 3px solid var(--wood-deep);
+}
+
+.login-message:empty {
+  display: none;
+}
+
+.login-message.is-success {
+  border-left-color: var(--olive);
+  color: var(--olive);
+}
+
+.login-message.is-error {
+  border-left-color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .login-main {
+    padding: 40px 16px 64px;
+  }
+
+  .login-section {
+    padding: 28px 20px;
+  }
+}

@@ -52,48 +52,10 @@
       <div class="container">
         <h2 class="section-title section-title-ko">메뉴</h2>
 
-        <ul class="menu-list">
-          <li class="menu-item">
-            <img src="images/cafe-latte.jpg" alt="크림 라떼">
-            <div class="menu-info">
-              <h3>크림 라떼</h3>
-              <p>부드러운 크림과 에스프레소가 어우러진 시그니처 라떼</p>
-            </div>
-            <span class="menu-price">6,500</span>
-          </li>
-          <li class="menu-item">
-            <img src="images/strawberry-latte.jpg" alt="딸기 라떼">
-            <div class="menu-info">
-              <h3>딸기 라떼</h3>
-              <p>생딸기를 갈아 넣어 달콤하고 부드러운 딸기 라떼</p>
-            </div>
-            <span class="menu-price">6,500</span>
-          </li>
-          <li class="menu-item">
-            <img src="images/tiramisu.jpg" alt="클래식 티라미수">
-            <div class="menu-info">
-              <h3>클래식 티라미수</h3>
-              <p>진한 마스카포네 크림과 커피 향을 담은 수제 티라미수</p>
-            </div>
-            <span class="menu-price">7,000</span>
-          </li>
-          <li class="menu-item">
-            <img src="images/lemon-ade.jpg" alt="멜로우 에이드">
-            <div class="menu-info">
-              <h3>멜로우 에이드</h3>
-              <p>레몬과 허브를 사용한 상큼한 시그니처 에이드</p>
-            </div>
-            <span class="menu-price">6,000</span>
-          </li>
-          <li class="menu-item">
-            <img src="images/latte-with-cookie.jpg" alt="라떼 & 쿠키 세트">
-            <div class="menu-info">
-              <h3>라떼 &amp; 쿠키 세트</h3>
-              <p>따뜻한 라떼와 직접 구운 초코칩 쿠키를 함께</p>
-            </div>
-            <span class="menu-price">8,500</span>
-          </li>
-        </ul>
+        <!-- 메뉴는 js/menu.js 가 Supabase에서 불러와 여기에 넣습니다 -->
+        <p class="menu-message" id="menu-message" role="status"></p>
+        <ul class="menu-list" id="menu-list"></ul>
+        <nav class="menu-pages" id="menu-pages" aria-label="메뉴 페이지"></nav>
       </div>
     </section>
 
@@ -143,6 +105,19 @@
     </div>
   </footer>
 
+  <!-- 메뉴 설명 팝업 (메뉴를 눌렀을 때만 열림) -->
+  <dialog class="menu-dialog" id="menu-dialog" aria-labelledby="dialog-name">
+    <img id="dialog-image" alt="">
+    <div class="menu-dialog-body">
+      <h3 id="dialog-name"></h3>
+      <p class="menu-dialog-desc" id="dialog-desc"></p>
+      <span class="menu-price" id="dialog-price"></span>
+      <button type="button" class="menu-dialog-close" id="dialog-close">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

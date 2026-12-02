@@ -154,51 +154,149 @@ img {
   padding: 96px 0;
 }
 
-/* 메뉴를 두 줄(2열)로 배치 */
+/* 한 줄에 4칸, 넘으면 다음 줄로 */
 .menu-list {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
 }
 
-/* 한 줄: 사진 | 이름·설명 | 가격 */
+/* 메뉴 한 칸: 누르면 설명 팝업이 열림 */
 .menu-item {
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 32px 0;
-  border-top: 1px solid var(--wood);
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 16px;
+  border: 0;
   border-bottom: 1px solid var(--wood);
-  margin-top: -1px; /* 위아래 선이 겹쳐 두꺼워지지 않게 */
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .menu-item img {
-  width: 120px;
-  height: 120px;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 4px;
+  background: var(--wood); /* 사진이 없을 때 보이는 색 */
+  margin-bottom: 16px;
 }
 
-.menu-info h3 {
-  font-family: var(--font-ko);
+.menu-name {
+  display: block;
+  font-size: 20px;
   font-weight: 700;
-  font-size: 28px;
-  line-height: 1.3;
-  margin-bottom: 4px;
+  line-height: 1.4;
 }
 
-.menu-info p {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--muted);
+.menu-item:hover .menu-name {
+  color: var(--olive);
 }
 
 .menu-price {
-  font-size: 22px;
+  display: block;
+  font-size: 18px;
   font-weight: 700;
   color: var(--olive);
+}
+
+/* 불러오는 중, 오류 안내 */
+.menu-message {
+  color: var(--muted);
+}
+
+.menu-message:empty {
+  display: none;
+}
+
+/* 페이지 번호 */
+.menu-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.menu-pages:empty {
+  display: none;
+}
+
+.menu-pages button {
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--wood);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-pages button:hover {
+  border-color: var(--olive);
+}
+
+.menu-pages button[aria-current="page"] {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--white);
+}
+
+/* 메뉴 설명 팝업 */
+.menu-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  border: 1px solid var(--wood);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--text);
+  overflow-y: auto;
+}
+
+.menu-dialog::backdrop {
+  background: rgba(43, 38, 34, 0.5);
+}
+
+.menu-dialog img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--wood);
+}
+
+.menu-dialog-body {
+  padding: 28px;
+}
+
+.menu-dialog h3 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.menu-dialog-desc {
+  margin: 12px 0 24px;
+  white-space: pre-line; /* 설명에 줄바꿈을 넣으면 그대로 보임 */
+}
+
+.menu-dialog-close {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24px;
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  background: none;
+  color: var(--olive);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 팝업이 열려 있는 동안 뒤 화면이 움직이지 않게 */
+body:has(.menu-dialog[open]) {
+  overflow: hidden;
 }
 
 /* ---------- 4. 소개 · 오시는 길 ---------- */
@@ -295,32 +393,13 @@ img {
     font-size: 36px;
   }
 
-  /* 메뉴 2열은 유지하고 크기만 줄임 */
+  /* 메뉴 4칸은 유지하고 간격만 줄임 */
   .menu-list {
-    column-gap: 40px;
+    gap: 36px 20px;
   }
 
-  .menu-item {
-    grid-template-columns: 96px 1fr auto;
-    gap: 20px;
-    padding: 28px 0;
-  }
-
-  .menu-item img {
-    width: 96px;
-    height: 96px;
-  }
-
-  .menu-info h3 {
-    font-size: 23px;
-  }
-
-  .menu-info p {
-    font-size: 15px;
-  }
-
-  .menu-price {
-    font-size: 19px;
+  .menu-name {
+    font-size: 18px;
   }
 }
 
@@ -342,9 +421,9 @@ img {
     aspect-ratio: 16 / 10;
   }
 
-  /* 메뉴: 2열 → 1열 */
+  /* 메뉴: 한 줄에 3칸 */
   .menu-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -406,29 +485,22 @@ img {
     font-size: 24px;
   }
 
-  .menu-item {
-    grid-template-columns: 72px 1fr auto;
-    gap: 14px;
-    padding: 20px 0;
+  /* 메뉴: 한 줄에 2칸 */
+  .menu-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
   }
 
-  .menu-item img {
-    width: 72px;
-    height: 72px;
-  }
-
-  .menu-info h3 {
-    font-size: 19px;
-    margin-bottom: 2px;
-  }
-
-  .menu-info p {
-    font-size: 14px;
-    line-height: 1.5;
+  .menu-name {
+    font-size: 17px;
   }
 
   .menu-price {
     font-size: 16px;
+  }
+
+  .menu-dialog-body {
+    padding: 20px;
   }
 
   .info-table {
@@ -450,23 +522,6 @@ img {
 @media (max-width: 400px) {
   .hero-title {
     font-size: 26px;
-  }
-
-  /* 가격을 이름 아래로 내려서 설명 칸을 넓힘 */
-  .menu-item {
-    grid-template-columns: 64px 1fr;
-    align-items: start;
-  }
-
-  .menu-item img {
-    width: 64px;
-    height: 64px;
-    grid-row: span 2;
-  }
-
-  .menu-price {
-    grid-column: 2;
-    font-size: 15px;
   }
 }
 
