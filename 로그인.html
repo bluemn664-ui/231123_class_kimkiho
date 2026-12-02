@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 · MELLOW BEAN</title>
+
+  <!-- 글꼴: 영문 세리프(Cormorant Garamond) + 한글 고딕(Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">MELLOW BEAN</a>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-box">
+      <section class="login-section">
+        <h1 class="login-title">로그인</h1>
+        <form id="login-form" novalidate>
+          <label for="login-email">아이디 <span class="login-hint">(이메일)</span></label>
+          <input type="email" id="login-email" autocomplete="email" required>
+
+          <label for="login-password">비밀번호</label>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+
+          <button type="submit">로그인</button>
+          <p class="login-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- 소셜 로그인 (동그란 아이콘) -->
+      <section class="login-section social-login">
+        <p class="social-title">간편 로그인</p>
+        <div class="social-list">
+          <button type="button" class="social-button social-kakao" data-provider="kakao" aria-label="카카오로 로그인">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.75 5 4.4 6.33l-.9 3.32c-.08.3.26.54.52.37l3.96-2.62c.5.06 1 .1 1.52.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg>
+          </button>
+          <button type="button" class="social-button social-google" data-provider="google" aria-label="구글로 로그인">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.94l3.66-2.84z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.96 10.96 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+            </svg>
+          </button>
+          <button type="button" class="social-button social-naver" data-provider="naver" aria-label="네이버로 로그인">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M14.85 12.54 8.92 4H4v16h5.15v-8.54L15.08 20H20V4h-5.15z"/></svg>
+          </button>
+        </div>
+        <p class="login-message" id="social-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 회원가입으로 이동 -->
+      <section class="login-section login-switch">
+        <p>아직 회원이 아니신가요?</p>
+        <a href="회원가입.html" class="login-switch-button">회원가입</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Supabase 라이브러리 → 연결 정보 → 연결 → 공통 기능 → 로그인 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-messages.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/social-login.js"></script>
+</body>
+</html>

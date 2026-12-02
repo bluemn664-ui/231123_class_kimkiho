@@ -66,7 +66,7 @@
   border-color: var(--olive);
 }
 
-.login-section button {
+.login-section form button {
   width: 100%;
   height: 48px;
   margin-top: 6px;
@@ -79,7 +79,7 @@
   cursor: pointer;
 }
 
-.login-section button:disabled {
+.login-section form button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
@@ -107,6 +107,116 @@
 .login-message.is-error {
   border-left-color: var(--text);
   font-weight: 600;
+}
+
+/* 소셜 로그인: 동그란 아이콘 3개 */
+.social-login {
+  text-align: center;
+}
+
+.social-title {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.social-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.social-button svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* 각 회사가 정한 로고 색 (디자인노트의 포인트 색 규칙에서 예외) */
+.social-kakao {
+  background: #FEE500;
+}
+
+.social-google {
+  background: var(--white);
+  border-color: var(--wood-deep);
+}
+
+.social-naver {
+  background: #03C75A;
+}
+
+.social-naver svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-button:hover {
+  opacity: 0.85;
+}
+
+.social-button:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+.social-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.social-login .login-message {
+  text-align: left;
+}
+
+/* 내 정보 페이지 */
+.login-box[hidden] {
+  display: none;
+}
+
+.mypage-table th {
+  width: 104px;
+}
+
+.mypage-back {
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* 로그인 ↔ 회원가입 이동 */
+.login-switch {
+  text-align: center;
+}
+
+.login-switch p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.login-switch-button {
+  display: block;
+  height: 48px;
+  line-height: 46px;
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.login-switch-button:hover {
+  background: var(--olive);
+  color: var(--white);
 }
 
 @media (max-width: 600px) {

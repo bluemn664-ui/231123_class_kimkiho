@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 정보 · MELLOW BEAN</title>
+
+  <!-- 글꼴: 영문 세리프(Cormorant Garamond) + 한글 고딕(Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">MELLOW BEAN</a>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <!-- 로그인 확인이 끝날 때까지 숨겨 둠 (js/mypage.js) -->
+    <div class="login-box" id="mypage-box" hidden>
+      <section class="login-section">
+        <h1 class="login-title">내 정보</h1>
+
+        <table class="info-table mypage-table">
+          <tr>
+            <th>이메일</th>
+            <td id="my-email"></td>
+          </tr>
+          <tr>
+            <th>가입한 날짜</th>
+            <td id="my-created"></td>
+          </tr>
+          <tr>
+            <th>로그인 방법</th>
+            <td id="my-provider"></td>
+          </tr>
+        </table>
+
+        <a href="index.html" class="login-switch-button mypage-back">메인으로 돌아가기</a>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

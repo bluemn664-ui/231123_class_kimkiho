@@ -104,6 +104,55 @@ img {
   color: var(--olive);
 }
 
+/* 메뉴 오른쪽 로그인 / 로그아웃 버튼 */
+.nav {
+  margin-left: auto;
+}
+
+.auth-area {
+  margin-left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 로그인했을 때만 보이는 "내 정보" 글자 링크 */
+.auth-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--olive);
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-link[hidden] {
+  display: none;
+}
+
+.auth-button {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  background: none;
+  color: var(--olive);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-button:hover {
+  background: var(--olive);
+  color: var(--white);
+}
+
+.auth-button[hidden] {
+  display: none;
+}
+
 /* ---------- 2. 첫 화면 ---------- */
 .hero {
   padding: 96px 0;
@@ -433,8 +482,13 @@ body:has(.menu-dialog[open]) {
     padding: 0 16px;
   }
 
+  /* 헤더 두 줄: 윗줄 로고 + 로그인, 아랫줄 메뉴 */
   .header-inner {
-    height: 60px;
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .logo {
@@ -442,8 +496,20 @@ body:has(.menu-dialog[open]) {
     letter-spacing: 0.08em;
   }
 
+  .auth-area {
+    margin-left: auto;
+  }
+
+  .auth-button {
+    padding: 5px 12px;
+    font-size: 14px;
+  }
+
   .nav {
-    gap: 16px;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 24px;
     font-size: 15px;
   }
 
@@ -514,7 +580,7 @@ body:has(.menu-dialog[open]) {
   #menu,
   #about,
   #location {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 112px;
   }
 }
 
@@ -527,26 +593,12 @@ body:has(.menu-dialog[open]) {
 
 /* ---------- 아주 좁은 화면 (360px 이하) ---------- */
 @media (max-width: 360px) {
-  /* 로고와 메뉴가 한 줄에 안 들어가므로 두 줄로 */
-  .header-inner {
-    height: auto;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 16px;
-  }
-
   .logo {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .nav {
     gap: 20px;
     font-size: 14px;
-  }
-
-  #menu,
-  #about,
-  #location {
-    scroll-margin-top: 100px;
   }
 }
